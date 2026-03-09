@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitcoin Donation Campaign</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+.container {
+    max-width:800px;
+    margin:auto;
+    padding:40px 20px;
+}
+.card {
+    background:#1e293b;
+    padding:30px;
+    border-radius:12px;
+    margin-top:20px;
+}
+.address {
+    background:#020617;
+    padding:15px;
+    border-radius:8px;
+    word-break:break-all;
+    margin-top:10px;
+}
+.balance {
+    font-size:28px;
+    margin-top:20px;
+}
+footer {
+    margin-top:40px;
+    opacity:0.7;
+}
+button {
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Bitcoin Donation Campaign</h1>
+<p>Support humanitarian programs through secure Bitcoin donations.</p>
+
+<div class="card">
+<h3>Donate Bitcoin (BTC)</h3>
+
+<div class="address">bc1p6q4657fxxvhefsvk6gsxed724ywu8vufcyu5x4mc6nassjm2tyxsteu8w7</div>
+
+<p>Copy the address above to send BTC.</p>
+
+<div class="balance">
+Total Received: <span id="btc">Loading...</span> BTC
+</div>
+
+</div>
+
+<footer>
+<p>Powered by Bitcoin donations</p>
+</footer>
+
+</div>
+
+<script>
+const address = "bc1p6q4657fxxvhefsvk6gsxed724ywu8vufcyu5x4mc6nassjm2tyxsteu8w7";
+
+fetch("https://mempool.space/api/address/" + address)
+.then(res => res.json())
+.then(data => {
+    let received = data.chain_stats.funded_txo_sum / 100000000;
+    document.getElementById("btc").innerText = received.toFixed(6);
+})
+.catch(() => {
+    document.getElementById("btc").innerText = "Unavailable";
+});
+</script>
+
+</body>
+</html>
