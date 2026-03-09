@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitcoin Donation Campaign</title>
+<style>
+body{
+font-family:Arial, sans-serif;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:0;
+padding:0;
+}
+.container{
+max-width:800px;
+margin:auto;
+padding:40px 20px;
+}
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:14px;
+margin-top:20px;
+}
+.address{
+background:#020617;
+padding:15px;
+border-radius:8px;
+word-break:break-all;
+margin-top:10px;
+font-size:14px;
+}
+.balance{
+font-size:26px;
+margin-top:15px;
+}
+.progress{
+width:100%;
+background:#334155;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+height:20px;
+}
+.progress-bar{
+height:100%;
+background:#22c55e;
+width:0%;
+}
+img{
+margin-top:20px;
+border-radius:10px;
+}
+button{
+padding:10px 18px;
+margin-top:15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bitcoin Donation Campaign</h1>
+<p>Support humanitarian programs through secure Bitcoin donations.</p>
+
+<div class="card">
+
+<h3>Donate BTC</h3>
+
+<img src="btc_qr.png" width="180">
+
+<div class="address">bc1p6q4657fxxvhefsvk6gsxed724ywu8vufcyu5x4mc6nassjm2tyxsteu8w7</div>
+
+<button onclick="copyAddress()">Copy Address</button>
+
+<div class="balance">
+Received: <span id="btc">Loading...</span> BTC
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+<p>Target: 1.0 BTC</p>
+
+</div>
+
+</div>
+
+<script>
+const address = "bc1p6q4657fxxvhefsvk6gsxed724ywu8vufcyu5x4mc6nassjm2tyxsteu8w7";
+const target = 1.0;
+
+function copyAddress(){
+navigator.clipboard.writeText(address);
+alert("Address copied");
+}
+
+fetch("https://mempool.space/api/address/" + address)
+.then(res => res.json())
+.then(data => {
+let received = data.chain_stats.funded_txo_sum / 100000000;
+document.getElementById("btc").innerText = received.toFixed(6);
+
+let percent = (received/target)*100;
+if(percent>100) percent = 100;
+document.getElementById("bar").style.width = percent + "%";
+})
+.catch(()=>{
+document.getElementById("btc").innerText = "Unavailable";
+});
+</script>
+
+</body>
+</html>
